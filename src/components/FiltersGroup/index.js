@@ -1,126 +1,119 @@
 import {BsSearch} from 'react-icons/bs'
-
 import ProfileDetails from '../ProfileDetails'
 import './index.css'
 
+const locationList = [
+  {label: 'Hyderabad', locationId: 'Hyderabad'},
+  {label: 'Delhi', locationId: 'Delhi'},
+  {label: 'Bangalore', locationId: 'Bangalore'},
+  {label: 'Chennai', locationId: 'Chennai'},
+  {label: 'Mumbai', locationId: 'Mumbai'},
+]
+
 const FiltersGroup = props => {
+  const {
+    changeSearchInput,
+    getJobs,
+    searchInput,
+    employmentTypesList,
+    salaryRangesList,
+    changeSalary,
+    changeEmployeeList,
+    changeLocationList,
+  } = props
+
   const onChangeSearchInput = event => {
-    const {changeSearchInput} = props
     changeSearchInput(event)
   }
 
   const onEnterSearchInput = event => {
-    const {getJobs} = props
     if (event.key === 'Enter') {
       getJobs()
     }
   }
 
-  const renderSearchInput = () => {
-    const {getJobs, searchInput} = props
-    return (
-      <div className='search-input-container'>
-        <input
-          type='search'
-          className='search-input'
-          placeholder='Search'
-          value={searchInput}
-          onChange={onChangeSearchInput}
-          onKeyDown={onEnterSearchInput}
-        />
-        <button
-          type='button'
-          id='searchButton'
-          className='search-button-container'
-          onClick={getJobs}
-        >
-          <BsSearch className='search-icon' />
-        </button>
-      </div>
-    )
-  }
+  const renderSearchInput = () => (
+    <div className="search-input-container">
+      <input
+        type="search"
+        placeholder="Search"
+        value={searchInput}
+        onChange={onChangeSearchInput}
+        onKeyDown={onEnterSearchInput}
+      />
+      <button type="button" onClick={getJobs} data-testid="searchButton">
+        <BsSearch />
+      </button>
+    </div>
+  )
 
-  const renderTypeOfEmployment = () => {
-    const {employmentTypesList} = props
-    return (
-      <div className='employment-type-container'>
-        <h1 className='employment-type-heading'>Type of Employment</h1>
-        <ul className='employment-type-list-container'>
-          {employmentTypesList.map(eachEmployeeType => {
-            const {changeEmployeeList} = props
-            const onSelectEmployeeType = event => {
-              changeEmployeeList(event.target.value)
-            }
-            return (
-              <li
-                className='employee-item'
-                key={eachEmployeeType.employmentTypeId}
-                onChange={onSelectEmployeeType}
-              >
-                <input
-                  type='checkbox'
-                  id={eachEmployeeType.employmentTypeId}
-                  value={eachEmployeeType.employmentTypeId}
-                />
-                <label
-                  htmlFor={eachEmployeeType.employmentTypeId}
-                  className='check-label'
-                >
-                  {eachEmployeeType.label}
-                </label>
-              </li>
-            )
-          })}
-        </ul>
-      </div>
-    )
-  }
+  const renderTypeOfEmployment = () => (
+    <div>
+      <h1>Type of Employment</h1>
+      <ul>
+        {employmentTypesList.map(type => (
+          <li key={type.employmentTypeId}>
+            <input
+              type="checkbox"
+              id={type.employmentTypeId}
+              value={type.employmentTypeId}
+              onChange={e => changeEmployeeList(e.target.value)}
+            />
+            <label htmlFor={type.employmentTypeId}>{type.label}</label>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
 
-  const renderSalaryRange = () => {
-    const {salaryRangesList} = props
-    return (
-      <div className='salary-range-container'>
-        <h1 className='salary-range-heading'>Salary Range</h1>
-        <ul className='salary-range-list-container'>
-          {salaryRangesList.map(eachSalary => {
-            const {changeSalary} = props
-            const onClickSalary = () => {
-              changeSalary(eachSalary.salaryRangeId)
-            }
-            return (
-              <li
-                className='salary-item'
-                key={eachSalary.salaryRangeId}
-                onClick={onClickSalary}
-              >
-                <input
-                  type='radio'
-                  id={eachSalary.salaryRangeId}
-                  name='salary'
-                  className='check-input'
-                />
-                <label
-                  htmlFor={eachSalary.salaryRangeId}
-                  className='check-label'
-                >
-                  {eachSalary.label}
-                </label>
-              </li>
-            )
-          })}
-        </ul>
-      </div>
-    )
-  }
+  const renderSalaryRange = () => (
+    <div>
+      <h1>Salary Range</h1>
+      <ul>
+        {salaryRangesList.map(salary => (
+          <li key={salary.salaryRangeId}>
+            <input
+              type="radio"
+              id={salary.salaryRangeId}
+              name="salary"
+              onChange={() => changeSalary(salary.salaryRangeId)}
+            />
+            <label htmlFor={salary.salaryRangeId}>{salary.label}</label>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+
+  const renderLocationFilter = () => (
+    <div>
+      <h1>Location</h1>
+      <ul>
+        {locationList.map(location => (
+          <li key={location.locationId}>
+            <input
+              type="checkbox"
+              id={location.locationId}
+              value={location.locationId}
+              onChange={e => changeLocationList(e.target.value)}
+            />
+            <label htmlFor={location.locationId}>{location.label}</label>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
 
   return (
-    <div className='filters-group-container'>
+    <div className="filters-group-container">
       {renderSearchInput()}
       <ProfileDetails />
-      <hr className='horizontal-line' />
+      <hr />
       {renderTypeOfEmployment()}
-      <hr className='horizontal-line' />
+      <hr />
       {renderSalaryRange()}
+      <hr />
+      {renderLocationFilter()}
     </div>
   )
 }

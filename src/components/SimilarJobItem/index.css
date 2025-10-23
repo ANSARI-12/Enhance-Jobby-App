@@ -13,9 +13,9 @@
   .similar-job-item {
     width: 350px;
     margin-right: 20px;
+    margin: auto;
   }
 }
-
 .logo-title-location-container {
   display: flex;
   flex-direction: column;
@@ -55,8 +55,10 @@
   color: #ffffff;
   font-size: 18px;
   font-weight: bold;
+
   font-family: 'Roboto';
 }
+
 .location-employee-container {
   display: flex;
   flex-direction: row;
@@ -82,6 +84,7 @@
   font-size: 14px;
   font-family: 'Roboto';
 }
+
 .employee-type-container {
   display: flex;
   align-items: center;
@@ -92,6 +95,7 @@
   font-size: 14px;
   font-family: 'Roboto';
 }
+
 .description-heading {
   color: #ffffff;
   font-size: 20px;

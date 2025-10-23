@@ -1,5 +1,6 @@
 .filters-group-container {
   margin-top: 16px;
+  color: #ffffff;
 }
 
 @media screen and (min-width: 768px) {
@@ -10,16 +11,13 @@
     margin-top: 48px;
     flex-shrink: 0;
   }
-  .search-input-container {
-    display: none;
-  }
 }
-
 .search-input-container {
   display: flex;
   align-items: center;
   background-color: transparent;
   border-radius: 8px;
+  border: 1px solid #7e858e;
   margin-bottom: 20px;
   margin-top: 20px;
 }
@@ -54,6 +52,11 @@
   width: 15px;
   height: 15px;
 }
+@media screen and (min-width: 768px) {
+  .search-input-container {
+    display: none;
+  }
+}
 .horizontal-line {
   background-color: #475569;
 }
@@ -68,17 +71,18 @@
   font-size: 16px;
   padding-bottom: 15px;
 }
-.employment-type-list-container {
+.employee-type-list-container {
   list-style-type: none;
   padding: 0px;
   margin: 0px;
 }
-.employment-item {
+.employee-item {
   display: flex;
   align-items: center;
   padding: 0px;
   padding-bottom: 20px;
 }
+
 .check-label {
   color: #ffffff;
   margin-left: 10px;
@@ -106,6 +110,7 @@
   padding: 0px;
   padding-bottom: 20px;
 }
+
 .check-label {
   color: #ffffff;
   margin-left: 10px;

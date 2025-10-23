@@ -8,7 +8,7 @@
   padding: 25px;
   border-radius: 15px;
   margin-bottom: 25px;
-  margin-top: 18px;
+  margin-top: 10px;
 }
 .logo-title-location-container {
   display: flex;
@@ -49,8 +49,10 @@
   color: #ffffff;
   font-size: 18px;
   font-weight: bold;
+
   font-family: 'Roboto';
 }
+
 .location-package-container {
   display: flex;
   flex-direction: row;
@@ -85,8 +87,8 @@
 .package-heading {
   color: #ffffff;
   font-size: 18px;
-  font-weight: 500;
   font-family: 'Roboto';
+  font-weight: 500;
 }
 .employee-type-container {
   display: flex;
@@ -98,6 +100,7 @@
   font-size: 14px;
   font-family: 'Roboto';
 }
+
 .line {
   color: #7e858e;
   width: 100%;

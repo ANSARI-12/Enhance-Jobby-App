@@ -45,4 +45,5 @@ const SimilarJobItem = props => {
     </li>
   )
 }
+
 export default SimilarJobItem

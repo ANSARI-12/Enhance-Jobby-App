@@ -10,9 +10,9 @@ const apiStatusConstants = {
   inProgress: 'IN_PROGRESS',
 }
 
-class ProfileCard extends Component {
+class ProfileDetails extends Component {
   state = {
-    profileData: [],
+    profileData: {},
     apiStatus: apiStatusConstants.initial,
   }
 
@@ -60,7 +60,7 @@ class ProfileCard extends Component {
     <div className="profile-error-view-container">
       <button
         type="button"
-        id="button"
+        data-testid="button"
         className="profile-failure-button"
         onClick={this.getProfile}
       >
@@ -70,12 +70,12 @@ class ProfileCard extends Component {
   )
 
   renderLoadingView = () => (
-    <div className="profile-loader-container" id="loader">
+    <div className="profile-loader-container" data-testid="loader">
       <Loader type="ThreeDots" color="#ffffff" height="50" width="50" />
     </div>
   )
 
-  render() {
+  renderProfileDetails = () => {
     const {apiStatus} = this.state
 
     switch (apiStatus) {
@@ -89,6 +89,10 @@ class ProfileCard extends Component {
         return null
     }
   }
+
+  render() {
+    return <>{this.renderProfileDetails()}</>
+  }
 }
 
-export default ProfileCard
+export default ProfileDetails

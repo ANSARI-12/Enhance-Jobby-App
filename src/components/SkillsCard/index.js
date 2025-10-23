@@ -1,6 +1,8 @@
+import './index.css'
+
 const SkillsCard = props => {
-  const {skillDetails} = props //change skillsDetails
-  const {imageUrl, name} = skillDetails //change skillsDetails
+  const {skillDetails} = props
+  const {imageUrl, name} = skillDetails
   return (
     <li className="skills-item-container">
       <div className="skills-container">
@@ -10,4 +12,5 @@ const SkillsCard = props => {
     </li>
   )
 }
+
 export default SkillsCard
